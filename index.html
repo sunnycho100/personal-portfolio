@@ -829,7 +829,7 @@ document.querySelectorAll(".pd").forEach(dlg => {
   const play = () => { v.currentTime = 0; if (matchMedia("(prefers-reduced-motion: reduce)").matches) v.controls = true; else v.play().catch(() => {}); };
   document.querySelector(`[data-pd="${dlg.id.slice(3)}"]`).onclick = async () => {
     dlg.showModal(); follow();
-    if (!v.src.startsWith("blob:")) v.src = URL.createObjectURL(await (await fetch(v.src)).blob());   // whole clip in memory, so jumping works on any server
+    if (location.hostname === "localhost" && !v.src.startsWith("blob:")) v.src = URL.createObjectURL(await (await fetch(v.src)).blob());   // the local test server cannot jump inside a clip; the live one can
     if (dlg.open) play();
   };
   dlg.querySelector(".pd-replay").onclick = play;
