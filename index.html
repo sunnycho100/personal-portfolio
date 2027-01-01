@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sunghwan Cho</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;700&text=運七技三&display=swap" rel="stylesheet">
 <style>
   :root {
     /* sampled from the hero photo */
@@ -52,6 +53,7 @@
   nav .name { color: var(--ink); font-weight: 600; margin-right: clamp(4px, 0.278vw, 6px); white-space: nowrap; }
   .hero h1 { font-weight: 400; font-size: clamp(32px, 3.3vw, clamp(50px, 3.472vw, 75px)); line-height: 1.2; color: var(--ink); margin-bottom: clamp(28px, 1.944vw, 42px); text-wrap: balance; }
   .hero p { margin-bottom: clamp(20px, 1.389vw, 30px); font-size: clamp(17px, 1.181vw, 25.5px); line-height: 1.7; }
+  .hero p b { font-weight: 600; color: var(--ink); }
   .hero-photo { position: relative; z-index: 1; overflow: hidden; opacity: calc(1 - var(--f));
     -webkit-mask-image: linear-gradient(to right, transparent, #000 28%); mask-image: linear-gradient(to right, transparent, #000 28%); }
   .hero-photo img { width: 100%; height: 100%; display: block; object-fit: cover; object-position: 50% 100%; transform-origin: 50% 62%;
@@ -60,7 +62,6 @@
   .pills { display: flex; flex-wrap: wrap; gap: clamp(10px, 0.694vw, 15px); font-family: var(--sans); font-size: clamp(14px, 0.972vw, 21px); }
   .pill { border: 1px solid var(--line); border-radius: 8px; padding: clamp(6px, 0.417vw, 9px) clamp(15px, 1.042vw, 22.5px); color: var(--ink); text-decoration: none; background: transparent; }
   a.pill:hover { border-color: #B9B2A2; background: var(--soft); }
-  .pill.soon { color: var(--muted); border-style: dashed; cursor: default; }
   .hero .pill { border-color: #CFCAC0; margin-top: clamp(6px, 0.417vw, 9px); }
 
   main { position: relative; z-index: 2; margin-top: -88vh; background: var(--board); }
@@ -88,10 +89,14 @@
   .pub.wide { grid-template-columns: 1fr; gap: clamp(18px, 1.25vw, 27px); }
   .pub .fig { margin: 0; }
   .pub .fig img { width: 100%; display: block; mix-blend-mode: multiply; }
+  .tools { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(16px, 1.111vw, 24px); margin: clamp(18px, 1.25vw, 27px) 0 0; font-family: var(--sans); font-size: clamp(14px, 0.972vw, 21px); line-height: 1.45; }
+  .tools dt { color: var(--muted); }
+  .tools dd { margin: 0; color: var(--ink); }
+  @media (max-width: 860px) { .tools { grid-template-columns: 1fr 1fr; } }
   .pub .thumb.clip { padding: 0; }
   .pub .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
   .pub .title { color: var(--ink); font-size: clamp(19px, 1.319vw, 28.5px); line-height: 1.4; margin-bottom: clamp(6px, 0.417vw, 9px); }
-  .pub .authors { font-size: clamp(16px, 1.111vw, 24px); line-height: 1.5; }
+  .pub .authors, .pub .desc { font-size: clamp(16px, 1.111vw, 24px); line-height: 1.5; }
   .pub .authors b { color: var(--ink); font-weight: 500; }
   .pub .venue { font-family: var(--sans); font-size: clamp(14px, 0.972vw, 21px); color: var(--accent); font-weight: 500; margin: clamp(6px, 0.417vw, 9px) 0 clamp(12px, 0.833vw, 18px); }
   .pub .venue span { color: var(--muted); font-weight: 400; }
@@ -117,8 +122,7 @@
   .xp-meta { font-family: var(--sans); font-size: clamp(14px, 0.972vw, 21px); color: var(--muted); margin-top: 2px; font-variant-numeric: tabular-nums; }
   .xp-item ul { margin: clamp(12px, 0.833vw, 18px) 0 0 clamp(18px, 1.25vw, 27px); font-size: clamp(16px, 1.111vw, 24px); line-height: 1.6; }
   .xp-item li { margin-bottom: clamp(4px, 0.278vw, 6px); }
-  .xp-stack { display: flex; flex-wrap: wrap; gap: clamp(6px, 0.417vw, 9px); margin-top: clamp(14px, 0.972vw, 21px); }
-  .xp-stack span { font-family: var(--sans); font-size: clamp(13px, 0.903vw, 19.5px); line-height: 1; color: var(--body); padding: clamp(6px, 0.417vw, 9px) clamp(10px, 0.694vw, 15px); border: 1px solid var(--line); border-radius: 999px; background: #fff; }
+  .xp-item li b { font-weight: 500; color: var(--ink); }   /* tools, named in the sentence */
   .xp-photos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 0.972vw, 21px); margin-top: clamp(20px, 1.389vw, 30px); }
   .xp-photos img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; background: var(--soft);
     box-shadow: 0 0 24px rgba(34,42,53,.06), 0 1px 1px rgba(0,0,0,.05), 0 0 0 1px rgba(34,42,53,.04), 0 16px 68px rgba(47,48,55,.05); }
@@ -136,8 +140,8 @@
     display: flex; align-items: center; justify-content: center; font-family: var(--sans); font-size: clamp(13px, 0.903vw, 19.5px); color: var(--muted); }
   .card h3 { font-weight: 500; font-size: clamp(18px, 1.25vw, 27px); color: var(--ink); line-height: 1.35; }
   .card p { font-size: clamp(15px, 1.042vw, 22.5px); line-height: 1.6; margin-top: clamp(4px, 0.278vw, 6px); }
-  .card .tags { font-family: var(--sans); font-size: clamp(13px, 0.903vw, 19.5px); color: var(--muted); margin-top: clamp(6px, 0.417vw, 9px); }
   .card .thumb { position: relative; overflow: hidden; }
+  .card .thumb video { width: 100%; height: 100%; object-fit: cover; display: block; }
   .card .thumb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s ease-out; }
   .card .thumb img + img { opacity: 0; }
   .card:hover .thumb img + img { opacity: 1; }   /* second image swaps in on hover */
@@ -147,7 +151,19 @@
   .side-item img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 4px; border: 1px solid var(--line); display: block; }
   .side-item h4 { font-weight: 500; font-size: clamp(18px, 1.25vw, 27px); color: var(--ink); line-height: 1.35; }
   .side-item p { font-size: clamp(15px, 1.042vw, 22.5px); line-height: 1.6; margin-top: 2px; }
-  .side-item .tags { font-family: var(--sans); font-size: clamp(13px, 0.903vw, 19.5px); color: var(--muted); margin-top: 4px; }
+
+  /* motto: 運七技三. On wide screens the mini-me says it, inside an orbit that grows down the page; on small ones it closes the page */
+  .hanja { font: 400 clamp(30px, 2.083vw, 45px)/1.2 "Noto Serif KR", serif; color: #A8A296; letter-spacing: .04em; }
+  .hanja b { font-weight: 700; color: var(--accent); }
+  .say { font-size: clamp(15px, 1.042vw, 22.5px); line-height: 1.45; margin-top: .35em; text-wrap: nowrap; }
+  .say b { font-weight: 600; color: var(--ink); }
+  #stage .belief, #stage canvas { opacity: 0; transition: opacity .7s ease-out; }
+  #stage.turf .belief, #stage.turf canvas { opacity: 1; }
+  #stage .belief { position: absolute; left: 0; bottom: calc(100% + clamp(22px, 1.528vw, 33px)); }
+  #stage canvas { position: absolute; left: 50%; top: 97%; transform: translate(-50%, -50%); z-index: -1; }
+  #stage canvas + canvas { z-index: 1; }
+  @media (min-width: 1100px) { #motto { display: none; } }
+  @media (max-width: 1099px) { #stage .belief, #stage canvas { display: none; } }
 
   /* library: a light oak bookcase. Each shelf is its own 3D scene, so books sort in depth instead of painting over
      their neighbours. Hover pulls a book forward; picking one slides it out and turns it to show the cover. */
@@ -232,6 +248,105 @@
     .book, .box, .cover::after { transition: none; }
     #stage img { animation: none; }
   }
+
+  /* neuron card: opens the chip shrinking to scale */
+  .nc-card { position: relative; }
+  .nc-open { font: inherit; color: inherit; background: none; border: 0; text-align: left; cursor: pointer; }
+  .nc-open::after { content: ""; position: absolute; inset: 0; }              /* the whole card is the button */
+  .card { position: relative; }
+  .nc-cue { font-family: var(--sans); font-size: clamp(14px, 0.972vw, 21px); font-weight: 500; color: var(--accent); margin-top: 6px; }
+  :is(.side-item, .card):hover .nc-cue { text-decoration: underline; text-underline-offset: 3px; }
+
+  .nc, .eb, .pd { margin: auto; width: min(94vw, clamp(860px, 60vw, 1240px)); max-height: 94vh; overflow: auto; border: 0; border-radius: 6px;
+    padding: clamp(18px, 1.667vw, 36px); background: var(--board); color: var(--body); font-family: var(--serif); }
+  .nc::backdrop, .eb::backdrop, .pd::backdrop { background: rgb(20 22 22 / .6); }
+  body:has(dialog[open]) { overflow: hidden; }
+  .nc-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: clamp(12px, 0.972vw, 21px); }
+  .nc-title { font-size: clamp(20px, 1.528vw, 33px); font-weight: 500; line-height: 1.3; color: var(--ink); }
+  .nc-btn { font-family: var(--sans); font-size: clamp(14px, 0.972vw, 21px); color: var(--muted); background: none; border: 0; padding: 6px 0; margin-left: 20px; cursor: pointer; }
+  .nc-btn:hover { color: var(--ink); }
+
+  /* --w and --h are the real size in um, --s is the zoom in cqw per um, so every version is drawn to scale */
+  .nc-stage { container-type: inline-size; position: relative; aspect-ratio: 5 / 2; background: #0A0C10; border-radius: 4px; overflow: hidden; }
+  .nc-view { --s: 5.55; --t: .42s; position: absolute; inset: 0; }
+  .nc-view[data-step="0"] { --w: 16.917; --h: .532; }
+  .nc-view[data-step="1"] { --w: 6.318; --h: .638; }
+  .nc-view[data-step="2"] { --w: 2.754; --h: .638; }
+  .nc-view[data-step="3"] { --w: 1.512; --h: .558; }
+  .nc-view[data-step="4"] { --w: 1.512; --h: .558; --s: 55.5; --t: .95s; }
+  .nc-chip, .nc-ghost { position: absolute; left: 50%; top: calc(50% - 1.6cqw); translate: -50% -50%; }
+  .nc-chip { width: calc(var(--w) * var(--s) * 1cqw); height: calc(var(--h) * var(--s) * 1cqw);
+    transition: width var(--t) cubic-bezier(.7, 0, .15, 1), height var(--t) cubic-bezier(.7, 0, .15, 1); }
+  .nc-chip img { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity .25s .1s, filter var(--t); }
+  .nc-view[data-step="0"] img:nth-child(1), .nc-view[data-step="1"] img:nth-child(2), .nc-view[data-step="2"] img:nth-child(3),
+  .nc-view[data-step="3"] img:nth-child(4), .nc-view[data-step="4"] img:nth-child(4) { opacity: 1; }
+  .nc-view[data-step="3"] img:nth-child(4) { filter: brightness(1.6); }       /* thin lines go dark when drawn this small */
+  .nc-ghost { width: calc(16.917 * 5.55cqw); height: calc(.532 * 5.55cqw); outline: 1px dashed rgb(255 255 255 / .38); outline-offset: 3px; opacity: 0; transition: opacity .3s; }
+  .nc-view:is([data-step="1"], [data-step="2"], [data-step="3"]) .nc-ghost { opacity: 1; }
+  .nc-bar { position: absolute; right: 3cqw; bottom: 1.8cqw; width: calc(2 * 5.55cqw); border-top: 2px solid #E9ECF0; color: #E9ECF0;
+    font: 500 clamp(11px, 1.6cqw, 18px) / 1 var(--sans); padding-top: 4px; text-align: center; }
+  .nc-view[data-step="4"] .nc-bar { width: calc(.2 * 55.5cqw); }
+
+  .nc-nums { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: clamp(16px, 1.389vw, 30px) 0; font-family: var(--sans); }
+  .nc-nums b { display: block; font-size: clamp(24px, 2.222vw, 48px); font-weight: 500; line-height: 1.15; color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .nc-nums span { display: block; margin-top: 4px; font-size: clamp(13px, 0.972vw, 21px); line-height: 1.4; color: var(--muted); }
+  .eb p, .pd p { margin-top: clamp(12px, 0.972vw, 21px); }
+  .nc p, .eb p, .pd p { font-size: clamp(16px, 1.111vw, 24px); line-height: 1.6; }
+  @media (max-width: 640px) { .nc-stage { aspect-ratio: 2 / 1; } }
+
+  /* project films: a clip with a chart that follows it */
+  .pd video { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: 4px; background: var(--soft); }
+  .pd-chart { display: block; width: 100%; margin-top: clamp(14px, 1.111vw, 24px); cursor: pointer; font: 500 17px var(--sans); }
+  .pd-grid path { stroke: var(--line); stroke-width: 1.5; }
+  .pd-lab, .pd-id { fill: var(--muted); text-anchor: end; } .pd-note { fill: var(--muted); }
+  .pd-ask { fill: none; stroke: #8D8A83; stroke-width: 2; stroke-dasharray: 6 5; } .pd-got { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; } .pd-hot { fill: var(--accent); }
+  .pd-foot { fill: var(--ink); } .pd-now { stroke: var(--ink); stroke-width: 2; }
+  .pd-up { fill: #E3EDEE; } .pd-under { fill: #2F7F98; } .pd-warn { fill: #F7B222; } .pd-alarm { fill: #D63031; }
+  .pd .nc-nums { margin: clamp(12px, 0.972vw, 21px) 0 0; } .pd .nc-nums b { font-size: clamp(20px, 1.667vw, 36px); }
+  @media (max-width: 640px) { .pd video { aspect-ratio: 16 / 9; } .pd-chart { font-size: 23px; } .pd-id { font-size: 22px; } .pd .nc-nums { grid-template-columns: 1fr; } }
+
+  /* LifeVision pipeline diagram, from render/diagrams.py */
+  #pd-pool video { aspect-ratio: 19 / 10; }
+  .lv-fig { margin-top: clamp(16px, 1.389vw, 30px); }
+  .lv-dia{display:block;width:100%;font-family:var(--sans)}
+  .lv-dia.lv-tall { display: none; }
+  
+  .lv-dia .t{font-size:18px;font-weight:600;fill:var(--ink);text-anchor:middle}
+  .lv-dia .s{font-size:17px;fill:var(--ink);text-anchor:middle}
+  .lv-dia .g{font-size:15.5px;font-weight:600;fill:var(--muted)}
+  .lv-dia .e{font-size:16px;fill:var(--ink)}
+  .lv-row { max-width: clamp(640px, 46vw, 950px); margin: 0 auto; } .lv-row .t { font-size: 16px; } .lv-row .s { font-size: 15px; } .lv-row .e { font-size: 14px; }
+  @media (max-width: 560px) { .lv-row { display: none; } .lv-dia.lv-tall { display: block; max-width: 280px; margin: 0 auto; } }
+
+  /* embedded console: signals travelling over a drawing of the board */
+  .eb-card { position: relative; }
+  .eb .nc-top { margin-bottom: clamp(10px, 0.833vw, 18px); }
+  .eb .nc-top > :last-child { white-space: nowrap; }
+  .eb-stage { position: relative; background: #EFECE5; border-radius: 4px; overflow: hidden; }
+  .eb-board { display: block; width: 100%; aspect-ratio: 1160 / 740; }
+  .eb-board text { font: 600 22px var(--sans); fill: #fff; text-anchor: middle; }
+  .eb-tag { opacity: 0; transition: opacity .3s; }
+  .eb-tag.on { opacity: 1; }
+  .eb-tr { fill: none; stroke: #3E62A8; stroke-width: 3; stroke-linejoin: round; }
+  .eb-sig { fill: none; stroke-width: 6; stroke-linecap: round; stroke-dasharray: 2.4 2.4 2.4 2.4 2.4 98; stroke-dashoffset: 12; opacity: 0; }
+  .eb-uart { stroke: #F4C95D; } .eb-i2c { stroke: #74E3D0; } .eb-spi { stroke: #FF9E7A; } .eb-lcd, .eb-adc { stroke: #fff; }
+  .eb-tr.on { stroke-width: 4; } .eb-uart.on { stroke: #C79A2B; } .eb-i2c.on { stroke: #3FA596; } .eb-spi.on { stroke: #C8694A; }
+  .eb-cable { stroke: #8D8A83; }
+  .eb-via { fill: #0F2857; stroke: #D9B26A; stroke-width: 3; }
+  .eb-chip { fill: #15181D; stroke: #4B5563; stroke-width: 1.5; transition: stroke .25s, stroke-width .25s; }
+  .eb-chip.on { stroke: #fff; stroke-width: 4; }
+  .eb-pwr { fill: #5BE37D; }
+  .eb-board .eb-screen { font-size: 40px; font-weight: 500; fill: #DCE6F5; }
+  .eb-own { stroke: #D9B26A; }
+  .eb-tr.eb-own { stroke: #5479BD; }
+  .eb-pad { fill: #D9B26A; }
+  .eb-lamp { fill: #C9C3B4; transition: fill .25s; } .eb-lamp.on { fill: #FF9E3D; filter: drop-shadow(0 0 6px #FFB25C); }
+  .eb-key path { stroke-width: 6; stroke-linecap: round; } .eb-key .eb-uart { stroke: #C79A2B; } .eb-key .eb-i2c { stroke: #3FA596; } .eb-key .eb-spi { stroke: #C8694A; }
+  .eb-board .eb-key text { fill: var(--ink); text-anchor: start; } .eb-board .eb-key .eb-name { text-anchor: end; }
+  .eb-board .eb-small { font-size: 20px; }
+  .eb-led { fill: #D9D2BE; }
+  @media (max-width: 640px) { .eb-board text { font-size: 38px; } .eb-board .eb-small { font-size: 28px; } }
+  @media (prefers-reduced-motion: reduce) { .nc * { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -250,7 +365,7 @@
       <h1>I want to bridge the gap between simulation and reality.</h1>
       <p>A robot can now gain years of experience in simulation overnight, but that experience still does not fully carry into the real world.</p>
       <p>I'm a Computer Engineering and Computer Science student at the University of Wisconsin–Madison. At the CATS Lab with Prof. Xiaopeng Li, I turn existing traffic camera video into vehicle trajectories to tell automated and human-driven vehicles apart.</p>
-      <p>Besides research, I work on <a href="https://www.rltosim.com">RTOS</a> (Real to Sim), which turns one site video into a robot-ready digital twin, so manufacturers can see whether robots will work on their floor before buying them.</p>
+      <p><b>Through <a href="https://www.rltosim.com">RTOS</a> (Real to Sim), I will make automation accessible to every single workplace.</b> It turns one site video into a robot-ready digital twin, so manufacturers can see whether robots will work on their floor before buying them.</p>
       <div class="pills">
         <a class="pill" href="mailto:shcho1551@gmail.com">Email</a>
         <a class="pill" href="https://github.com/sunnycho100">GitHub</a>
@@ -271,9 +386,14 @@
         <div class="title">Vehicle Trajectory Extraction from Roadside Cameras with Self-Trained Monocular 3D Detection</div>
         <div class="authors"><b>Sunghwan Cho</b>, Hang Zhou, Bofeng Cao, Shixiao Liang, Keke Long, Xiaopeng Li</div>
         <div class="venue">IEEE Intelligent Vehicles Symposium (IV) 2027 <span>· in progress</span></div>
-        <div class="pills"><span class="pill soon">Paper</span><span class="pill soon">Project page</span><span class="pill soon">Video</span></div>
       </div>
-      <figure class="fig"><img src="img/papers/iv-framework.png" alt="Pipeline: video, calibration, 3D detection with a road mask, tracking and smoothing, and self-training"></figure>
+      <figure class="fig"><img src="img/papers/iv-framework.png" alt="Pipeline: video, calibration, 3D detection with a road mask, tracking and smoothing, and self-training">
+        <dl class="tools">
+          <div><dt>Calibration</dt><dd>AnyCalib, LSD lane lines</dd></div>
+          <div><dt>3D detection</dt><dd>BEVHeight, PyTorch</dd></div>
+          <div><dt>Tracking and smoothing</dt><dd>AB3DMOT, Kalman filter, RTS smoother</dd></div>
+          <div><dt>Self-training</dt><dd>Pseudo-labels, OpenCV background subtraction</dd></div>
+        </dl></figure>
     </div>
     <div class="pub">
       <div class="thumb clip"><video muted loop playsinline preload="none" poster="img/papers/trc-detect.jpg" src="img/papers/trc-detect.mp4" aria-label="Monocular 3D boxes on a roadside camera"></video></div>
@@ -281,8 +401,25 @@
         <div class="title">Vehicle Trajectory Reconstruction and Automated Vehicle Identification Using Roadside Cameras</div>
         <div class="authors">Hang Zhou*, Bofeng Cao*, <b>Sunghwan Cho*</b>, Shixiao Liang, Keke Long, David Noyce, Xiaopeng Li</div>
         <div class="venue">Transportation Research Part C: Emerging Technologies <span>· in progress</span></div>
-        <div class="pills"><span class="pill soon">Paper</span><span class="pill soon">Project page</span></div>
+        <div class="desc">BEVHeight detects vehicles in 3D from roadside video, and a Kalman filter with an RTS smoother recovers their trajectories. A Transformer then tells automated vehicles from human-driven ones by how they follow other cars.</div>
         <div class="note">*Equal contribution</div>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="thumb clip"><img src="img/projects/ecm.png" alt="Robot head camera view opening the chamber lid"></div>
+      <div>
+        <div class="title">Robot Learning for Semiconductor Chamber Maintenance</div>
+        <div class="venue">Imitation learning for bimanual mobile manipulation</div>
+        <div class="desc">Training a mobile two-armed robot to open a process chamber, replace the worn part, wipe the chamber and close it. ACT, pi0.5 and Cosmos policies learn from human demonstrations and are compared in Isaac Sim.</div>
+      </div>
+    </div>
+    <div class="pub">
+      <div class="thumb clip" style="aspect-ratio: 16 / 9"><video muted loop playsinline preload="none" poster="img/projects/rtos-film.jpg" src="img/projects/rtos-film.mp4" aria-label="A car-door assembly station on video, rebuilt in 3D, then run by robot arms and humanoids"></video></div>
+      <div>
+        <div class="title">Real-to-Sim Scene Reconstruction for Multi-Robot Learning and Industrial Deployment</div>
+        <div class="venue">Co-founder, <a href="https://www.rltosim.com">RTOS</a></div>
+        <div class="desc">Reconstructs a real site from video as a digital twin that robots can train in. 3D Gaussian splatting gives the photoreal scene and COLMAP multi-view stereo gives the collision mesh, with geometry benchmarked against laser scans. Both layers go into NVIDIA Omniverse and Isaac Sim, where teams of humanoids, quadrupeds and arms learn to work together through multi-agent RL.</div>
+        <div class="note">Station footage: CarDA dataset (CC BY 4.0)</div>
       </div>
     </div>
   </section>
@@ -295,15 +432,14 @@
   <section id="projects">
     <h2>Projects</h2>
     <div class="grid">
-      <div class="card"><div class="thumb"><img src="img/projects/rtos.jpg" alt="Three humanoids lifting a steel T-frame in simulation"><img src="img/projects/rtos-factory.jpg" alt="Overhead view of the simulated factory"></div><h3>RTOS: Real-to-Sim Robot Deployment</h3><p>One site video becomes a robot-ready digital twin for testing before deployment.</p><div class="tags">Isaac Sim · Gaussian Splatting · RL</div></div>
-      <div class="card"><div class="thumb"><img src="img/projects/ecm.png" alt="Robot head camera view opening the chamber lid"></div><h3>ECM 2027 Embodied AI Challenge</h3><p>Imitation learning policies for a mobile bimanual robot servicing a semiconductor chamber.</p><div class="tags">LeRobot · pi0.5 · Isaac Sim</div></div>
-      <div class="card"><div class="thumb">image</div><h3>Humanoid Locomotion with RL</h3><p>PPO walking policy for the Booster K1, raising top speed in sim from 2.4 to 4.5 m/s.</p><div class="tags">MuJoCo · PPO</div></div>
-      <div class="card"><div class="thumb">image</div><h3>LifeVision</h3><p>Pool camera that flags drowning risk, with simulated scenarios for ground truth.</p><div class="tags">RF-DETR · ByteTrack · Isaac Sim</div></div>
-      <div class="card"><div class="thumb"><img src="img/projects/segway.jpg" alt="Segway chassis with motors, chain drive and the FPGA board" style="object-position: 50% 62%"></div><h3>Segway Balance Controller</h3><p>PID balance control on FPGA, closing timing at 333&nbsp;MHz.</p><div class="tags">SystemVerilog · FPGA</div></div>
+      <div class="card"><div class="thumb clip"><video muted loop playsinline preload="none" poster="img/projects/k1-run.jpg" src="img/projects/k1-run.mp4" aria-label="One stride of the Booster K1 running at top speed, shown at five instants"></video></div><h3><button class="nc-open" data-pd="k1" aria-haspopup="dialog">Humanoid Locomotion with RL</button></h3><p>PPO walking policy for the Booster K1, trained in MuJoCo, raising top speed in sim from 2.4 to 4.5 m/s.</p><div class="nc-cue">Follow the run, step by step</div></div>
+      <div class="card"><div class="thumb clip"><video muted loop playsinline preload="none" poster="img/projects/lifevision.jpg" src="img/projects/lifevision.mp4" aria-label="Six swimmers in a simulated pool, each with a box and a number"></video></div><h3><button class="nc-open" data-pd="pool" aria-haspopup="dialog">LifeVision</button></h3><p>Pool camera that flags drowning risk. RF-DETR finds swimmers, ByteTrack follows them, and simulated scenes give the ground truth.</p><div class="nc-cue">See how it works</div></div>
+      <div class="card"><div class="thumb"><img src="img/projects/segway.jpg" alt="Segway chassis with motors, chain drive and the FPGA board" style="object-position: 50% 62%"></div><h3>Segway Balance Controller</h3><p>PID balance control in SystemVerilog on an FPGA, closing timing at 333&nbsp;MHz.</p></div>
     </div>
     <div class="side">
       <h3 class="sub">Side projects</h3>
-      <div class="side-item"><img src="img/projects/neuron.png" alt="Top-level neuron schematic"><div><h4>7nm Neuron Chip</h4><p>Transistor-level neural network neuron for wearable activity detection in ASAP7.</p><div class="tags">Cadence Virtuoso · HSPICE</div></div></div>
+      <div class="side-item nc-card"><img src="img/projects/neuron/thumb.webp" alt="Close-up of the final neuron layout"><div><h4><button class="nc-open" aria-haspopup="dialog">7nm Neuron Chip</button></h4><p>Transistor-level neural network neuron for wearable activity detection, laid out in Cadence Virtuoso on the ASAP7 process.</p><div class="nc-cue">Watch it shrink from 9.0 to 0.84 µm²</div></div></div>
+      <div class="side-item eb-card"><img src="img/projects/console.jpg" alt="The console board, with its processor module, sensors and LEDs"><div><h4><button class="nc-open eb-open" aria-haspopup="dialog">Embedded System Console</button></h4><p>PCB layout in Altium and soldering, plus FreeRTOS firmware in C that links a controller to its sensors, memory and screen.</p><div class="nc-cue">Watch the signals move</div></div></div>
     </div>
   </section>
 
@@ -321,6 +457,8 @@
     <p class="caption" id="caption" aria-live="polite"></p>
   </section>
 
+  <section id="motto"><p class="hanja" lang="ko">運七<b>技三</b></p><p class="say">70% luck, <b>30% effort</b>.<br>I maximize the effort<br>so luck can work.</p></section>
+
 </div>
 <footer>
   <div class="wrap">
@@ -330,10 +468,75 @@
 </footer>
 </main>
 
-<div id="stage" aria-hidden="true">
+<div id="stage">
+  <canvas aria-hidden="true"></canvas><canvas aria-hidden="true"></canvas>
+  <div class="belief"><p class="hanja" lang="ko">運七<b>技三</b></p><p class="say">70% luck, <b>30% effort</b>.<br>I maximize the effort<br>so luck can work.</p></div>
   <img class="me" src="img/me.png" alt="" width="200" height="528">
   <img class="k1" src="img/k1.png" alt="" width="161" height="304">
 </div>
+
+<dialog class="nc" aria-labelledby="nc-title">
+  <div class="nc-top"><div class="nc-title" id="nc-title">7nm Neuron Chip</div><div><button class="nc-btn nc-replay">Replay</button><button class="nc-btn nc-close" autofocus>Close</button></div></div>
+  <div class="nc-stage"><div class="nc-view" data-step="0" role="img" aria-label="The chip layout shrinking from 16.9 µm wide to 1.5 µm wide, drawn to scale, then a close-up of the final layout">
+    <div class="nc-ghost"></div>
+    <div class="nc-chip"><img src="img/projects/neuron/0-baseline.webp" alt="" loading="lazy"><img src="img/projects/neuron/1-rev3.webp" alt="" loading="lazy"><img src="img/projects/neuron/2-rev4.webp" alt="" loading="lazy"><img src="img/projects/neuron/3-final.webp" alt="" loading="lazy"></div>
+    <div class="nc-bar">2 µm</div>
+  </div></div>
+  <div class="nc-nums">
+    <div><b></b><span>transistors<br>from 306</span></div>
+    <div><b></b><span>area<br>from 9.00 µm²</span></div>
+    <div><b></b><span>worst delay<br>from 177 ps</span></div>
+  </div>
+  <p>Only 243 of the neuron's 1,024 input patterns can ever occur, so we rebuilt it as one network of 14 gates and refined it over 17 revisions. We verified every revision exhaustively, simulating all 243 possible inputs and all 30,244 input changes that affect the output.</p>
+</dialog>
+<dialog class="pd" id="pd-k1" aria-labelledby="pd-k1-title">
+  <div class="nc-top"><div class="nc-title" id="pd-k1-title">Humanoid Locomotion with RL</div><div style="white-space:nowrap"><button class="nc-btn pd-replay">Replay</button><button class="nc-btn pd-close" autofocus>Close</button></div></div>
+  <video muted playsinline preload="none" poster="img/projects/k1-film.jpg" src="img/projects/k1-film.mp4" aria-label="The Booster K1 starts from standing and speeds up to a run on a floor marked in metres, with a ring at every footfall"></video>
+  <svg class="pd-chart" viewBox="0 0 1000 290" role="img" aria-label="Commanded and actual speed over ten seconds, rising from standing to about 4.7 metres per second, with the moments each foot touches the ground"><g class="pd-grid"><path d="M120 178H1000"/><path d="M120 101.2H1000"/><path d="M120 34.0H1000"/></g><g class="pd-lab"><text x="106" y="41">4.5 m/s</text><text x="106" y="108">2.4 m/s</text><text x="106" y="221">Left foot</text><text x="106" y="247">Right foot</text></g><path class="pd-ask" d="M120.2 178.0L128.8 178.0L137.6 178.0L146.4 178.0L155.2 178.0L164.0 178.0L172.8 178.0L181.6 178.0L190.4 178.0L199.2 178.0L208.0 178.0L216.8 173.2L225.6 168.4L234.4 163.6L243.2 158.8L252.0 154.0L260.8 149.2L269.6 144.4L278.4 139.6L287.2 134.8L296.0 130.0L305.0 125.1L313.8 120.3L322.6 115.5L331.4 110.7L340.2 105.9L349.0 101.1L357.8 96.3L366.6 91.5L375.4 86.7L384.2 81.9L393.0 77.1L401.8 72.3L410.6 67.5L419.4 62.7L428.2 57.9L437.0 53.1L445.8 48.3L454.6 43.5L463.4 38.7L472.2 34.0L481.0 34.0L489.8 34.0L498.6 34.0L507.4 34.0L516.2 34.0L525.0 34.0L533.8 34.0L542.6 34.0L551.4 34.0L560.2 34.0L569.0 34.0L577.8 34.0L586.6 34.0L595.4 34.0L604.2 34.0L613.0 34.0L621.8 34.0L630.6 34.0L639.4 34.0L648.2 34.0L657.0 34.0L665.8 34.0L674.6 34.0L683.4 34.0L692.2 34.0L701.0 34.0L709.8 34.0L718.6 34.0L727.4 34.0L736.2 34.0L745.0 34.0L753.8 34.0L762.6 34.0L771.4 34.0L780.2 34.0L789.0 34.0L797.8 34.0L806.6 34.0L815.4 34.0L824.2 34.0L833.0 34.0L841.8 34.0L850.6 34.0L859.4 34.0L868.2 34.0L877.0 34.0L885.8 34.0L894.6 34.0L903.4 34.0L912.2 34.0L921.0 34.0L929.8 34.0L938.6 34.0L947.4 34.0L956.2 34.0L965.0 34.0L973.8 34.0L982.6 34.0L991.4 34.0L1000.0 34.0"/><path class="pd-got" d="M120.2 178.0L123.0 178.2L126.0 180.6L128.8 180.7L131.8 181.5L134.8 182.3L137.6 182.0L140.6 182.3L143.6 181.8L146.4 180.4L149.4 179.4L152.4 178.9L155.2 178.3L158.2 177.5L161.2 177.2L164.0 177.3L167.0 177.5L170.0 177.4L172.8 176.9L175.8 176.4L178.8 176.5L181.6 176.5L184.6 176.5L187.6 176.1L190.4 177.0L193.4 178.6L196.4 178.7L199.2 179.4L202.2 179.0L205.2 178.4L208.0 178.3L211.0 177.8L214.0 177.2L216.8 176.6L219.8 175.9L222.8 175.5L225.6 174.0L228.6 172.5L231.6 171.3L234.4 169.5L237.4 167.7L240.4 166.6L243.2 165.4L246.2 163.8L249.2 162.5L252.0 161.3L255.0 159.7L258.0 158.8L260.8 159.5L263.8 160.6L266.8 160.1L269.6 158.8L272.6 155.5L275.6 151.5L278.4 148.8L281.4 147.4L284.4 147.1L287.2 146.1L290.2 147.2L293.2 151.7L296.0 149.3L299.0 145.6L302.0 140.4L305.0 136.9L307.8 135.1L310.8 134.0L313.8 134.2L316.6 137.5L319.6 141.3L322.6 132.9L325.4 122.4L328.4 121.8L331.4 120.8L334.2 123.0L337.2 126.0L340.2 122.2L343.0 112.9L346.0 109.9L349.0 110.1L351.8 112.5L354.8 113.3L357.8 115.4L360.6 109.1L363.6 105.1L366.6 103.3L369.4 104.8L372.4 107.4L375.4 108.8L378.2 100.7L381.2 92.9L384.2 92.4L387.0 95.7L390.0 98.7L393.0 99.4L395.8 90.0L398.8 84.6L401.8 85.3L404.6 88.5L407.6 91.0L410.6 90.4L413.4 82.1L416.4 76.5L419.4 77.7L422.2 80.9L425.2 84.2L428.2 83.1L431.0 74.4L434.0 68.6L437.0 69.7L439.8 74.2L442.8 79.9L445.8 76.5L448.6 65.9L451.6 58.4L454.6 60.3L457.4 65.3L460.4 71.5L463.4 70.7L466.2 59.7L469.2 52.4L472.2 56.0L475.0 61.1L478.0 65.7L481.0 62.8L483.8 54.3L486.8 46.3L489.8 47.4L492.6 51.8L495.6 57.6L498.6 58.5L501.4 47.0L504.4 43.0L507.4 48.2L510.2 51.6L513.2 52.5L516.2 49.2L519.0 42.7L522.0 35.8L525.0 38.0L527.8 44.0L530.8 47.7L533.8 46.4L536.6 44.2L539.6 38.4L542.6 39.4L545.4 42.1L548.4 46.4L551.4 43.6L554.2 33.7L557.2 31.2L560.2 35.1L563.0 40.1L566.0 41.8L569.0 38.7L571.8 36.5L574.8 30.3L577.8 31.3L580.6 34.5L583.6 39.2L586.6 37.2L589.4 35.8L592.4 31.9L595.4 33.3L598.2 36.1L601.2 40.2L604.2 37.8L607.0 28.5L610.0 26.5L613.0 30.1L615.8 34.9L618.8 36.2L621.8 34.2L624.6 32.0L627.6 26.2L630.6 27.2L633.4 31.2L636.4 36.3L639.4 32.9L642.2 31.1L645.2 26.6L648.2 29.4L651.0 33.2L654.0 35.1L657.0 31.8L659.8 24.5L662.8 22.3L665.8 25.1L668.6 29.4L671.6 32.0L674.6 30.8L677.4 31.0L680.4 24.7L683.4 25.3L686.2 29.2L689.2 33.7L692.2 30.6L695.0 23.6L698.0 21.7L701.0 24.2L703.8 26.9L706.8 29.5L709.8 28.5L712.6 29.4L715.6 24.5L718.6 25.5L721.4 29.9L724.4 33.6L727.4 29.7L730.2 23.5L733.2 21.8L736.2 24.0L739.0 26.0L742.0 29.9L745.0 28.6L747.8 29.4L750.8 24.0L753.8 25.8L756.6 30.1L759.6 32.8L762.6 29.4L765.4 23.5L768.4 21.6L771.4 23.6L774.2 25.9L777.2 29.2L780.2 28.9L783.0 29.8L786.0 24.6L789.0 25.6L791.8 29.3L794.8 33.1L797.8 30.1L800.6 21.7L803.6 20.1L806.6 22.9L809.4 26.2L812.4 29.0L815.4 28.5L818.2 30.3L821.2 24.4L824.2 25.2L827.0 28.4L830.0 32.2L833.0 29.1L835.8 24.4L838.8 21.2L841.8 23.0L844.6 25.4L847.6 29.0L850.6 28.2L853.4 30.2L856.4 24.5L859.4 25.7L862.2 28.5L865.2 31.6L868.2 28.6L871.0 25.8L874.0 21.4L877.0 22.8L879.8 25.4L882.8 28.8L885.8 27.5L888.6 28.7L891.6 23.2L894.6 24.6L897.4 27.0L900.4 29.8L903.4 26.9L906.2 26.1L909.2 21.0L912.2 22.3L915.0 24.8L918.0 28.2L921.0 27.0L923.8 28.2L926.8 22.4L929.8 23.5L932.6 26.4L935.6 29.7L938.6 26.8L941.4 23.8L944.4 20.2L947.4 21.7L950.2 23.9L953.2 27.3L956.2 26.6L959.0 28.5L962.0 23.0L965.0 24.0L967.8 27.1L970.8 30.6L973.8 27.3L976.6 24.0L979.6 20.2L982.6 21.8L985.4 23.9L988.4 27.3L991.4 26.7L994.2 28.0L997.2 22.2L1000.0 23.1"/><g class="pd-foot"><rect x="124.4" y="208" width="74.8" height="14"/><rect x="225.6" y="208" width="35.2" height="14"/><rect x="294.6" y="208" width="20.6" height="14"/><rect x="340.2" y="208" width="10.2" height="14"/><rect x="378.2" y="208" width="7.4" height="14"/><rect x="412.0" y="208" width="8.8" height="14"/><rect x="448.6" y="208" width="6.0" height="14"/><rect x="483.8" y="208" width="6.0" height="14"/><rect x="517.6" y="208" width="5.8" height="14"/><rect x="554.2" y="208" width="6.0" height="14"/><rect x="586.6" y="208" width="7.2" height="14"/><rect x="621.8" y="208" width="5.8" height="14"/><rect x="658.4" y="208" width="5.8" height="14"/><rect x="693.6" y="208" width="5.8" height="14"/><rect x="728.8" y="208" width="5.8" height="14"/><rect x="764.0" y="208" width="5.8" height="14"/><rect x="799.2" y="208" width="5.8" height="14"/><rect x="834.4" y="208" width="5.8" height="14"/><rect x="869.6" y="208" width="5.8" height="14"/><rect x="904.8" y="208" width="5.8" height="14"/><rect x="940.0" y="208" width="5.8" height="14"/><rect x="975.2" y="208" width="5.8" height="14"/><rect x="124.4" y="234" width="51.4" height="14"/><rect x="190.4" y="234" width="39.6" height="14"/><rect x="259.4" y="234" width="30.8" height="14"/><rect x="322.6" y="234" width="10.2" height="14"/><rect x="359.2" y="234" width="8.8" height="14"/><rect x="394.4" y="234" width="8.8" height="14"/><rect x="429.6" y="234" width="7.4" height="14"/><rect x="464.8" y="234" width="7.4" height="14"/><rect x="500.0" y="234" width="5.8" height="14"/><rect x="533.8" y="234" width="5.8" height="14"/><rect x="570.4" y="234" width="5.8" height="14"/><rect x="605.6" y="234" width="5.8" height="14"/><rect x="639.4" y="234" width="5.8" height="14"/><rect x="674.6" y="234" width="5.8" height="14"/><rect x="709.8" y="234" width="5.8" height="14"/><rect x="745.0" y="234" width="5.8" height="14"/><rect x="780.2" y="234" width="5.8" height="14"/><rect x="815.4" y="234" width="5.8" height="14"/><rect x="850.6" y="234" width="5.8" height="14"/><rect x="885.8" y="234" width="5.8" height="14"/><rect x="921.0" y="234" width="5.8" height="14"/><rect x="956.2" y="234" width="5.8" height="14"/><rect x="991.4" y="234" width="5.8" height="14"/></g><g class="pd-note"><text x="1000" y="126" style="text-anchor:end">top speed before</text><text x="314" y="72" style="text-anchor:end">commanded</text><text class="pd-hot" x="525" y="82">actual</text><text x="120" y="283">0 s</text><text x="1000" y="283" style="text-anchor:end">10 s</text></g><path class="pd-now" d="M120 8V258"/></svg>
+  <div class="nc-nums">
+    <div><b>Observation</b><span>body tilt, turn rate, 20 joints and a gait clock</span></div>
+    <div><b>Policy</b><span>three-layer network trained with PPO, running at 50 Hz</span></div>
+    <div><b>Action</b><span>20 joint targets and the step rate, under motor torque limits</span></div>
+  </div>
+  <p>I trained the policy against random pushes and motor delay. In tests of about 200 simulated robots at each speed from 3 to 4.5 m/s, none fell once they were running.</p>
+</dialog>
+<dialog class="pd" id="pd-pool" aria-labelledby="pd-pool-title">
+  <div class="nc-top"><div class="nc-title" id="pd-pool-title">LifeVision</div><div style="white-space:nowrap"><button class="nc-btn pd-replay">Replay</button><button class="nc-btn pd-close" autofocus>Close</button></div></div>
+  <video muted playsinline preload="none" poster="img/projects/lifevision-film.jpg" src="img/projects/lifevision-film.mp4" aria-label="Six swimmers in a simulated pool. One stays under water, and the box turns yellow after 5 seconds and red after 12."></video>
+  <svg class="pd-chart" viewBox="0 0 1000 176" role="img" aria-label="Time each of six swimmers spends with the head under water. Swimmer 3 comes back up. Swimmer 4 stays under, turning yellow after 5 seconds and red after 12."><text class="pd-id" x="106" y="22">Swimmer 1</text><rect class="pd-up" x="120" y="8" width="880" height="17"/><text class="pd-id" x="106" y="45">Swimmer 2</text><rect class="pd-up" x="120" y="31" width="880" height="17"/><text class="pd-id" x="106" y="68">Swimmer 3</text><rect class="pd-up" x="120" y="54" width="880" height="17"/><rect class="pd-under" x="217.1" y="54" width="133.7" height="17"/><text class="pd-id" x="106" y="91">Swimmer 4</text><rect class="pd-up" x="120" y="77" width="880" height="17"/><rect class="pd-under" x="271.0" y="77" width="729.0" height="17"/><rect class="pd-warn" x="529.8" y="77" width="470.2" height="17"/><rect class="pd-alarm" x="892.2" y="77" width="107.8" height="17"/><text class="pd-id" x="106" y="114">Swimmer 5</text><rect class="pd-up" x="120" y="100" width="880" height="17"/><text class="pd-id" x="106" y="137">Swimmer 6</text><rect class="pd-up" x="120" y="123" width="880" height="17"/><g class="pd-note"><text x="120" y="169">0 s</text><text x="1000" y="169" style="text-anchor:end">17 s</text></g><path class="pd-now" d="M120 4V144"/></svg>
+  <div class="lv-fig"><svg class="lv-dia lv-row" viewBox="-1 -1 670 172" role="img" aria-label="The MuJoCo simulator gives video and ground truth. The video goes through RF-DETR and ByteTrack to a scorer. The exact labels fine-tune the detector on four scenarios and score the result on one it never saw."><defs><marker id="mq" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B6162"/></marker></defs><path d="M146 26.0L174 26.0" fill="none" stroke="#5B6162" stroke-width="1.6" marker-end="url(#mq)"/><path d="M73.0 52L73 118L174 118.0" fill="none" stroke="#5B6162" stroke-width="1.6" marker-end="url(#mq)"/><path d="M320 26.0L348 26.0" fill="none" stroke="#5B6162" stroke-width="1.6" marker-end="url(#mq)"/><path d="M494 26.0L522 26.0" fill="none" stroke="#5B6162" stroke-width="1.6" marker-end="url(#mq)"/><path d="M595.0 52L595.0 92" fill="none" stroke="#5B6162" stroke-width="1.6" marker-end="url(#mq)"/><path d="M320 118.0L348 118.0" fill="none" stroke="#5B6162" stroke-width="1.6" marker-end="url(#mq)"/><path d="M247.0 52L247 71L388 71L388 92" fill="none" stroke="#5B6162" stroke-width="1.6" marker-end="url(#mq)"/><path d="M450 92L450 52" fill="none" stroke="#5B6162" stroke-width="1.6" marker-end="url(#mq)"/><path d="M247.0 144L247 166L595 166L595.0 144" fill="none" stroke="#5B6162" stroke-width="1.6" marker-end="url(#mq)"/><rect x="0" y="0" width="146" height="52" rx="4" fill="#fff" stroke="#8D9293" stroke-width="1.5"/><text x="73.0" y="22.0" class="t">Simulation</text><text x="73.0" y="43.0" class="s">(MuJoCo)</text><rect x="174" y="0" width="146" height="52" rx="26.0" fill="#E3EDEE" stroke="#5F8E9C" stroke-width="1.5"/><text x="247.0" y="32.0" class="t">Pool video</text><rect x="348" y="0" width="146" height="52" rx="4" fill="#F5EAEA" stroke="#6B2A30" stroke-width="1.5"/><text x="421.0" y="22.0" class="t">Person detection</text><text x="421.0" y="43.0" class="s">(RF-DETR)</text><rect x="522" y="0" width="146" height="52" rx="4" fill="#fff" stroke="#8D9293" stroke-width="1.5"/><text x="595.0" y="22.0" class="t">Person tracking</text><text x="595.0" y="43.0" class="s">(ByteTrack)</text><rect x="174" y="92" width="146" height="52" rx="26.0" fill="#E3EDEE" stroke="#5F8E9C" stroke-width="1.5"/><text x="247.0" y="124.0" class="t">Exact labels</text><rect x="348" y="92" width="146" height="52" rx="4" fill="#F5EAEA" stroke="#6B2A30" stroke-width="1.5"/><text x="421.0" y="114.0" class="t">Fine-tuning</text><text x="421.0" y="135.0" class="s">(RF-DETR)</text><rect x="522" y="92" width="146" height="52" rx="4" fill="#fff" stroke="#8D9293" stroke-width="1.5"/><text x="595.0" y="114.0" class="t">Evaluation</text><text x="595.0" y="135.0" class="s">(recall, IDs)</text><text x="318" y="87" class="e" style="text-anchor:middle">4 scenarios</text><text x="458" y="77" class="e" style="text-anchor:start">weights</text><text x="421" y="161" class="e" style="text-anchor:middle">1 unseen scenario</text></svg><svg class="lv-dia lv-tall" viewBox="-1 -1 452 482" role="img" aria-label="The MuJoCo simulator gives video and ground truth. The video goes through RF-DETR and ByteTrack to a scorer. The exact labels fine-tune the detector on four scenarios and score the result on one it never saw."><defs><marker id="mn" viewBox="0 0 10 10" refX="9.5" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L10 5L0 10z" fill="#5B6162"/></marker></defs><path d="M185 62L185 82L95 82L95.0 104" fill="none" stroke="#5B6162" stroke-width="1.6" marker-end="url(#mn)"/><path d="M265 62L265 82L335 82L335.0 104" fill="none" stroke="#5B6162" stroke-width="1.6" marker-end="url(#mn)"/><path d="M88 158L88.0 210" fill="none" stroke="#5B6162" stroke-width="1.6" marker-end="url(#mn)"/><path d="M342 158L342.0 210" fill="none" stroke="#5B6162" stroke-width="1.6" marker-end="url(#mn)"/><path d="M190 131L215 131L215 184L300 184L300 210" fill="none" stroke="#5B6162" stroke-width="1.6" marker-end="url(#mn)"/><path d="M254 243.0L176 243.0" fill="none" stroke="#5B6162" stroke-width="1.6" marker-end="url(#mn)"/><path d="M88.0 276L88.0 312" fill="none" stroke="#5B6162" stroke-width="1.6" marker-end="url(#mn)"/><path d="M88.0 378L88.0 414" fill="none" stroke="#5B6162" stroke-width="1.6" marker-end="url(#mn)"/><path d="M430 131.0L448 131L448 447L176 447.0" fill="none" stroke="#5B6162" stroke-width="1.6" marker-end="url(#mn)"/><rect x="125" y="0" width="200" height="62" rx="4" fill="#fff" stroke="#8D9293" stroke-width="1.5"/><text x="225.0" y="27.0" class="t">Simulation</text><text x="225.0" y="48.0" class="s">(MuJoCo)</text><rect x="0" y="104" width="190" height="54" rx="27.0" fill="#E3EDEE" stroke="#5F8E9C" stroke-width="1.5"/><text x="95.0" y="137.0" class="t">Pool video</text><rect x="240" y="104" width="190" height="54" rx="27.0" fill="#E3EDEE" stroke="#5F8E9C" stroke-width="1.5"/><text x="335.0" y="137.0" class="t">Exact labels</text><rect x="0" y="210" width="176" height="66" rx="4" fill="#F5EAEA" stroke="#6B2A30" stroke-width="1.5"/><text x="88.0" y="239.0" class="t">Person detection</text><text x="88.0" y="260.0" class="s">(RF-DETR)</text><rect x="254" y="210" width="176" height="66" rx="4" fill="#F5EAEA" stroke="#6B2A30" stroke-width="1.5"/><text x="342.0" y="239.0" class="t">Fine-tuning</text><text x="342.0" y="260.0" class="s">(RF-DETR)</text><rect x="0" y="312" width="176" height="66" rx="4" fill="#fff" stroke="#8D9293" stroke-width="1.5"/><text x="88.0" y="341.0" class="t">Person tracking</text><text x="88.0" y="362.0" class="s">(ByteTrack)</text><rect x="0" y="414" width="176" height="66" rx="4" fill="#fff" stroke="#8D9293" stroke-width="1.5"/><text x="88.0" y="443.0" class="t">Evaluation</text><text x="88.0" y="464.0" class="s">(recall, IDs)</text><text x="352" y="190" class="e" style="text-anchor:start">4 scenarios</text><text x="215" y="235" class="e" style="text-anchor:middle">weights</text><text x="312" y="438" class="e" style="text-anchor:middle">1 unseen scenario</text></svg></div>
+</dialog>
+<dialog class="eb" aria-labelledby="eb-title">
+  <div class="nc-top"><div class="nc-title" id="eb-title">Embedded System Console</div><div><button class="nc-btn eb-replay">Replay</button><button class="nc-btn eb-close" autofocus>Close</button></div></div>
+  <div class="eb-stage">
+    <svg class="eb-board" viewBox="-20 -50 1160 740" role="img" aria-label="Drawing of the console board and my own PCB. The controller sends signals to a laptop, a sensor and LEDs, the memory and the screen.">
+      <g><rect x="984" y="180" width="118" height="76" rx="6" fill="#2A2F36"/><rect x="992" y="188" width="102" height="60" fill="#0F1722"/><path d="M970 264h146l-8 12H978z" fill="#8D8A83"/><text class="eb-tag" data-t="laptop" x="1043" y="312" style="fill:#1F2526">Laptop</text><text class="eb-type" x="1000" y="224" style="text-anchor:start;fill:#F4C95D;font-size:20px"></text></g>
+      <rect x="0" y="10" width="950" height="510" rx="30" fill="#163772"/>
+      <g fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"><path d="M20 140H172V262H20zM318 22H694V128H318z"/></g>
+      <g class="eb-traces"><path class="eb-tr eb-uart eb-cable" pathLength="100" d="M768 -8V-26H1036V178"/><path class="eb-tr eb-uart eb-cable" pathLength="100" d="M780 -8V-14H1024V178"/><path class="eb-tr eb-i2c" pathLength="100" d="M707 38H572V78"/><path class="eb-tr eb-i2c" pathLength="100" d="M707 50H556V78"/><path class="eb-tr eb-i2c" pathLength="100" d="M707 38H408V76"/><path class="eb-tr eb-i2c" pathLength="100" d="M707 50H394V76"/><path class="eb-tr eb-spi" pathLength="100" d="M718 170V460L708 470H232L222 460V204L214 196H156"/><path class="eb-tr eb-spi" pathLength="100" d="M726 170V468L716 478H224L214 468V214L206 206H156"/><path class="eb-tr eb-spi" pathLength="100" d="M734 170V476L724 486H216L206 476V224L198 216H156"/><path class="eb-tr eb-spi" pathLength="100" d="M742 170V484L732 494H208L198 484V234L190 226H156"/><path class="eb-tr eb-lcd" pathLength="100" d="M707 137H660"/><path class="eb-tr eb-lcd" pathLength="100" d="M707 137H660"/><path class="eb-tr eb-lcd" pathLength="100" d="M707 146H660"/><path class="eb-tr eb-lcd" pathLength="100" d="M707 155H660"/><path class="eb-tr eb-adc" pathLength="100" d="M72 412V498L82 508H742L752 498V170"/></g><circle class="eb-via" cx="572" cy="38" r="5"/><circle class="eb-via" cx="556" cy="50" r="5"/><circle class="eb-via" cx="408" cy="38" r="5"/><circle class="eb-via" cx="394" cy="50" r="5"/><circle class="eb-via" cx="222" cy="300" r="5"/><circle class="eb-via" cx="214" cy="310" r="5"/><circle class="eb-via" cx="206" cy="320" r="5"/><circle class="eb-via" cx="198" cy="330" r="5"/><circle class="eb-via" cx="480" cy="470" r="5"/><circle class="eb-via" cx="488" cy="478" r="5"/><circle class="eb-via" cx="496" cy="486" r="5"/><circle class="eb-via" cx="504" cy="494" r="5"/><circle class="eb-via" cx="718" cy="300" r="5"/><circle class="eb-via" cx="726" cy="310" r="5"/><circle class="eb-via" cx="734" cy="320" r="5"/><circle class="eb-via" cx="742" cy="330" r="5"/><circle class="eb-via" cx="40" cy="24" r="5"/><circle class="eb-via" cx="180" cy="24" r="5"/><circle class="eb-via" cx="330" cy="24" r="5"/><circle class="eb-via" cx="900" cy="24" r="5"/><circle class="eb-via" cx="820" cy="508" r="5"/><circle class="eb-via" cx="870" cy="508" r="5"/><circle class="eb-via" cx="920" cy="508" r="5"/><circle class="eb-via" cx="936" cy="150" r="5"/><circle class="eb-via" cx="936" cy="290" r="5"/><circle class="eb-via" cx="936" cy="460" r="5"/><circle class="eb-via" cx="14" cy="120" r="5"/><circle class="eb-via" cx="14" cy="450" r="5"/>
+      <g><g stroke="#C9CDD3" stroke-width="4"><path d="M90 195.5h6M154 195.5h6"/><path d="M90 206.5h6M154 206.5h6"/><path d="M90 217.5h6M154 217.5h6"/><path d="M90 228.5h6M154 228.5h6"/></g><rect class="eb-chip" data-c="eeprom" x="96" y="190" width="58" height="44" rx="3"/><rect class="eb-chip" x="98" y="152" width="22" height="22" rx="2"/><text class="eb-tag" data-t="eeprom" x="98" y="292">Memory</text></g>
+      <circle cx="72" cy="357" r="55" fill="#0C0E12"/><circle cx="72" cy="357" r="32" fill="#23272E"/>
+      <g><g stroke="#C9CDD3" stroke-width="4"><path d="M547.5 72v6M547.5 108v6"/><path d="M558.5 72v6M558.5 108v6"/><path d="M569.5 72v6M569.5 108v6"/><path d="M580.5 72v6M580.5 108v6"/></g><rect class="eb-chip" data-c="io" x="542" y="78" width="44" height="30" rx="2"/><rect class="eb-chip" data-c="als" x="386" y="76" width="30" height="22" rx="2" style="fill:#3A3F2B"/><circle cx="401" cy="87" r="6" fill="#B7E07A"/></g>
+      <g><rect class="eb-led" x="446" y="84" width="8" height="14"/><rect class="eb-led" x="459" y="84" width="8" height="14"/><rect class="eb-led" x="472" y="84" width="8" height="14"/><rect class="eb-led" x="485" y="84" width="8" height="14"/><rect class="eb-led" x="498" y="84" width="8" height="14"/><rect class="eb-led" x="511" y="84" width="8" height="14"/></g>
+      <g><rect x="262" y="135" width="398" height="318" rx="6" fill="#0B0D11"/><rect x="282" y="152" width="358" height="284" fill="#04060B"/>
+        <text class="eb-screen" x="461" y="306"></text></g>
+      <rect x="772" y="372" width="56" height="56" rx="5" fill="#B9BCC1"/><circle cx="800" cy="400" r="17" fill="#6E5450"/><rect x="866" y="372" width="56" height="56" rx="5" fill="#B9BCC1"/><circle cx="894" cy="400" r="17" fill="#6E5450"/><rect x="866" y="202" width="56" height="56" rx="5" fill="#B9BCC1"/><circle cx="894" cy="230" r="17" fill="#6E5450"/><rect x="776" y="246" width="50" height="50" rx="4" fill="#2A2D33"/><circle cx="801" cy="271" r="6" fill="#0A0B0D"/><g class="eb-pas" transform="translate(60 190)"><g><rect x="-11" y="-5" width="22" height="10" fill="#C9CDD3"/><rect x="-6" y="-5" width="12" height="10" fill="#22262D"/></g></g><g class="eb-pas" transform="translate(60 212)"><g><rect x="-11" y="-5" width="22" height="10" fill="#C9CDD3"/><rect x="-6" y="-5" width="12" height="10" fill="#B08A5B"/></g></g><g class="eb-pas" transform="translate(176 160) rotate(90)"><g><rect x="-11" y="-5" width="22" height="10" fill="#C9CDD3"/><rect x="-6" y="-5" width="12" height="10" fill="#22262D"/></g></g><g class="eb-pas" transform="translate(340 70) rotate(90)"><g><rect x="-11" y="-5" width="22" height="10" fill="#C9CDD3"/><rect x="-6" y="-5" width="12" height="10" fill="#B08A5B"/></g></g><g class="eb-pas" transform="translate(362 70) rotate(90)"><g><rect x="-11" y="-5" width="22" height="10" fill="#C9CDD3"/><rect x="-6" y="-5" width="12" height="10" fill="#22262D"/></g></g><g class="eb-pas" transform="translate(622 88)"><g><rect x="-11" y="-5" width="22" height="10" fill="#C9CDD3"/><rect x="-6" y="-5" width="12" height="10" fill="#B08A5B"/></g></g><g class="eb-pas" transform="translate(622 104)"><g><rect x="-11" y="-5" width="22" height="10" fill="#C9CDD3"/><rect x="-6" y="-5" width="12" height="10" fill="#22262D"/></g></g><g class="eb-pas" transform="translate(866 62)"><g><rect x="-11" y="-5" width="22" height="10" fill="#C9CDD3"/><rect x="-6" y="-5" width="12" height="10" fill="#B08A5B"/></g></g><g class="eb-pas" transform="translate(866 82)"><g><rect x="-11" y="-5" width="22" height="10" fill="#C9CDD3"/><rect x="-6" y="-5" width="12" height="10" fill="#22262D"/></g></g><g class="eb-pas" transform="translate(906 72) rotate(90)"><g><rect x="-11" y="-5" width="22" height="10" fill="#C9CDD3"/><rect x="-6" y="-5" width="12" height="10" fill="#B08A5B"/></g></g><g class="eb-pas" transform="translate(866 300)"><g><rect x="-11" y="-5" width="22" height="10" fill="#C9CDD3"/><rect x="-6" y="-5" width="12" height="10" fill="#22262D"/></g></g><g class="eb-pas" transform="translate(866 318)"><g><rect x="-11" y="-5" width="22" height="10" fill="#C9CDD3"/><rect x="-6" y="-5" width="12" height="10" fill="#B08A5B"/></g></g><g class="eb-pas" transform="translate(230 60)"><g><rect x="-11" y="-5" width="22" height="10" fill="#C9CDD3"/><rect x="-6" y="-5" width="12" height="10" fill="#22262D"/></g></g><g class="eb-pas" transform="translate(230 78)"><g><rect x="-11" y="-5" width="22" height="10" fill="#C9CDD3"/><rect x="-6" y="-5" width="12" height="10" fill="#B08A5B"/></g></g><g class="eb-pas" transform="translate(30 300) rotate(90)"><g><rect x="-11" y="-5" width="22" height="10" fill="#C9CDD3"/><rect x="-6" y="-5" width="12" height="10" fill="#22262D"/></g></g>
+      <g><rect x="707" y="-8" width="140" height="178" rx="6" fill="#1B4C8C" stroke="#7FA3D8" stroke-width="1.5"/><rect x="752" y="-14" width="44" height="24" rx="3" fill="#C9CDD3"/><g stroke="#C9CDD3" stroke-width="4"><path d="M740 49.0h6M806 49.0h6"/><path d="M740 59.0h6M806 59.0h6"/><path d="M740 69.0h6M806 69.0h6"/><path d="M740 79.0h6M806 79.0h6"/><path d="M740 89.0h6M806 89.0h6"/><path d="M740 99.0h6M806 99.0h6"/></g><g stroke="#C9CDD3" stroke-width="4"><path d="M751.0 38v6M751.0 104v6"/><path d="M761.0 38v6M761.0 104v6"/><path d="M771.0 38v6M771.0 104v6"/><path d="M781.0 38v6M781.0 104v6"/><path d="M791.0 38v6M791.0 104v6"/><path d="M801.0 38v6M801.0 104v6"/></g><rect class="eb-chip" data-c="mcu" x="746" y="44" width="60" height="60" rx="3"/><text class="eb-tag" data-t="mcu" x="777" y="150">MCU</text><circle class="eb-pwr" cx="830" cy="24" r="6"/></g>
+      <text class="eb-tag eb-small" data-t="als" x="458" y="129">Sensor and LEDs</text>
+      <g class="eb-sigs"><path class="eb-sig eb-uart" pathLength="100" d="M768 -8V-26H1036V178"/><path class="eb-sig eb-uart" pathLength="100" d="M780 -8V-14H1024V178"/><path class="eb-sig eb-i2c" pathLength="100" d="M707 38H572V78"/><path class="eb-sig eb-i2c" pathLength="100" d="M707 50H556V78"/><path class="eb-sig eb-i2c" pathLength="100" d="M707 38H408V76"/><path class="eb-sig eb-i2c" pathLength="100" d="M707 50H394V76"/><path class="eb-sig eb-spi" pathLength="100" d="M718 170V460L708 470H232L222 460V204L214 196H156"/><path class="eb-sig eb-spi" pathLength="100" d="M726 170V468L716 478H224L214 468V214L206 206H156"/><path class="eb-sig eb-spi" pathLength="100" d="M734 170V476L724 486H216L206 476V224L198 216H156"/><path class="eb-sig eb-spi" pathLength="100" d="M742 170V484L732 494H208L198 484V234L190 226H156"/><path class="eb-sig eb-lcd" pathLength="100" d="M707 137H660"/><path class="eb-sig eb-lcd" pathLength="100" d="M707 137H660"/><path class="eb-sig eb-lcd" pathLength="100" d="M707 146H660"/><path class="eb-sig eb-lcd" pathLength="100" d="M707 155H660"/><path class="eb-sig eb-adc" pathLength="100" d="M72 412V498L82 508H742L752 498V170"/></g>
+      <g transform="translate(772 466)">
+        <rect x="-6" y="-6" width="362" height="218" rx="30" fill="#EFECE5"/><rect width="350" height="206" rx="24" fill="#163772"/>
+        <path class="eb-tr eb-own" d="M78 84V92H146"/><path class="eb-tr eb-own" d="M272 84V92H204"/><path class="eb-tr eb-own" d="M78 122V112H146"/><path class="eb-tr eb-own" d="M272 122V112H204"/><path class="eb-tr eb-own" pathLength="100" d="M175 62H122V47H118"/><path class="eb-tr eb-own" pathLength="100" d="M118 40H232"/><path class="eb-tr eb-own" pathLength="100" d="M245 47H262V160H245"/><path class="eb-tr eb-own" pathLength="100" d="M232 166H118"/><circle class="eb-via" cx="146" cy="92" r="4"/><circle class="eb-via" cx="204" cy="92" r="4"/><circle class="eb-via" cx="146" cy="112" r="4"/><circle class="eb-via" cx="204" cy="112" r="4"/><circle class="eb-via" cx="175" cy="62" r="4"/><circle class="eb-via" cx="262" cy="104" r="4"/><circle class="eb-via" cx="20" cy="103" r="4"/><circle class="eb-via" cx="330" cy="103" r="4"/><g transform="translate(112 18)"><rect x="-9" y="-4" width="18" height="8" fill="#C9CDD3"/><rect x="-5" y="-4" width="10" height="8" fill="#B08A5B"/></g><g transform="translate(238 18)"><rect x="-9" y="-4" width="18" height="8" fill="#C9CDD3"/><rect x="-5" y="-4" width="10" height="8" fill="#B08A5B"/></g><g transform="translate(150 188)"><rect x="-9" y="-4" width="18" height="8" fill="#C9CDD3"/><rect x="-5" y="-4" width="10" height="8" fill="#22262D"/></g><g transform="translate(200 188)"><rect x="-9" y="-4" width="18" height="8" fill="#C9CDD3"/><rect x="-5" y="-4" width="10" height="8" fill="#B08A5B"/></g><rect class="eb-pad" x="14" y="14" width="66" height="66" rx="16"/><rect class="eb-pad" x="270" y="14" width="66" height="66" rx="16"/><rect class="eb-pad" x="14" y="126" width="66" height="66" rx="16"/><rect class="eb-pad" x="270" y="126" width="66" height="66" rx="16"/>
+        <rect x="146" y="62" width="58" height="80" rx="5" fill="#1B4C8C" stroke="#7FA3D8" stroke-width="1.5"/><rect class="eb-chip" data-c="own" x="159" y="86" width="32" height="32" rx="2"/>
+        <g><rect x="92" y="33" width="26" height="22" rx="2" fill="#F1EEE6"/><circle class="eb-lamp" data-l="0" cx="105" cy="44" r="7"/></g><g><rect x="232" y="33" width="26" height="22" rx="2" fill="#F1EEE6"/><circle class="eb-lamp" data-l="1" cx="245" cy="44" r="7"/></g><g><rect x="232" y="152" width="26" height="22" rx="2" fill="#F1EEE6"/><circle class="eb-lamp" data-l="2" cx="245" cy="163" r="7"/></g><g><rect x="92" y="152" width="26" height="22" rx="2" fill="#F1EEE6"/><circle class="eb-lamp" data-l="3" cx="105" cy="163" r="7"/></g><path class="eb-sig eb-own" pathLength="100" d="M175 62H122V47H118"/><path class="eb-sig eb-own" pathLength="100" d="M118 40H232"/><path class="eb-sig eb-own" pathLength="100" d="M245 47H262V160H245"/><path class="eb-sig eb-own" pathLength="100" d="M232 166H118"/>
+      </g>
+      <g class="eb-key"><path class="eb-uart" d="M4 580h44"/><text x="60" y="588">UART</text><path class="eb-i2c" d="M184 580h44"/><text x="240" y="588">I2C</text><path class="eb-spi" d="M334 580h44"/><text x="390" y="588">SPI</text><text class="eb-name" x="752" y="652">My own PCB</text></g>
+    </svg>
+  </div>
+  <p>I placed, routed and soldered a PCB of my own, then programmed this console board.</p>
+  <p>I weighed UART, I2C and SPI against each other and ended up using all three, since each fits a different situation. UART is simple but serves one partner, I2C saves wires but is slower, and SPI is fast but needs an extra wire per part. Each part has its own task, so requests on shared wires never collide.</p>
+</dialog>
+
 
 <script>
 
@@ -435,11 +638,82 @@ function place(){
   if(line>H+20 && line<SH-4){ show=true; feet=line; }                                              // standing on the field line
   else if(SW>=1100 && mr.top<SH-320 && fr.top>SH) show=true;   // docked in the gutter
   if(show) stageEl.style.transform=`translate(${Math.round(right-Wd+18)}px,${Math.round(feet-H)}px)`;
-  stageEl.classList.toggle("on", show);
+  stageEl.classList.toggle("on", show); stageEl.classList.toggle("turf", feet===line);
 }
 addEventListener("scroll", place, {passive:true});
 addEventListener("resize", place);
 place();
+
+// orbit around the mini-me. The dot is effort, a streak is luck, and the ring a hit sends out is growth; each one carries its own label.
+// It only runs on the field line at the end of the page. The orbit widens with time and with every hit, and never shrinks.
+(() => {
+  const [back, front] = stageEl.querySelectorAll("canvas"), B = back.getContext("2d"), F = front.getContext("2d"), TAU = Math.PI * 2, TILT = .2;
+  const LUCK = "229,138,58", still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let th = 2.4, R = 0, age = 0, hits = 0, glow = 0, next = 2, n = 0, x = 0, y = 0, trail = [], waves = [], sparks = [], running = false, last = 0, u = 1, max = 125, edge = 185;
+  function measure() {   // px at stage height 150; the widest orbit stops short of the page content
+    u = stageEl.offsetHeight / 150;
+    const r = stageEl.getBoundingClientRect(), cx = r.left + r.width / 2, gap = cx - caseEl.getBoundingClientRect().right;
+    edge = Math.min(185, (innerWidth - cx) / u - 24);   // where a whole "luck" label still fits
+    max = Math.min(125, (Math.min(gap, innerWidth - cx) / u) - 24);
+    const d = Math.min(devicePixelRatio || 1, 2);
+    for (const cv of [back, front]) { cv.style.width = 420 * u + "px"; cv.style.height = 240 * u + "px"; cv.width = Math.round(420 * u * d); cv.height = Math.round(240 * u * d); }
+  }
+  function step(dt) {
+    const goal = Math.min(max, 82 + 43 * Math.min(1, (age += dt) / 40 + hits * .12));
+    R = R ? R + (goal - R) * Math.min(1, dt * 1.6) : goal;
+    th = (th + dt * 1.1) % TAU; x = R * Math.cos(th); y = R * TILT * Math.sin(th);
+    trail.push([x, y]); if (trail.length > 80) trail.shift();
+    glow = Math.max(0, glow - dt * .6); waves = waves.filter(g => (g.t += dt) < 2.4);
+    if ((next -= dt) < 0 && !waves.length) {   // luck comes in from the open side, one streak at a time
+      const T = 1.7, a = th + 1.1 * T, aim = n % 2 === 0;
+      if (!aim || Math.cos(a) > .45) {
+        const vx = -62, vy = (Math.random() - .5) * 40, q = aim ? [R * Math.cos(a), R * TILT * Math.sin(a)] : [R + 26, Math.random() * 60 - 45];
+        sparks.push({ x: q[0] - vx * T, y: q[1] - vy * T, vx, vy, t: 0 }); n++; next = 3.4;
+      }
+    }
+    sparks = sparks.filter(s => {
+      s.x += s.vx * dt; s.y += s.vy * dt;
+      if (Math.hypot(x - s.x, y - s.y) < 6) { glow = 1; hits++; waves.push({ from: R, t: 0 }); return false; }
+      return (s.t += dt) < 2.4;
+    });
+  }
+  function draw() {
+    const k = back.width / 420, INK = "255,255,255", GROW = INK, GREY = INK;   // white on the green footer
+    for (const c of [B, F]) { c.setTransform(k, 0, 0, k, back.width / 2, back.height / 2); c.clearRect(-210, -120, 420, 240); c.lineCap = "round"; c.textAlign = "center"; c.font = '500 11.5px "Source Sans 3", sans-serif'; }
+    const half = (r, style, w, dash) => [[B, Math.PI, TAU], [F, 0, Math.PI]].forEach(([c, a, b]) => { c.strokeStyle = style; c.lineWidth = w; c.setLineDash(dash || []); c.beginPath(); c.ellipse(0, 0, r, r * TILT, 0, a, b); c.stroke(); c.setLineDash([]); });
+    const word = (c, t, tx, ty, a) => { c.fillStyle = `rgba(${GREY},${a})`; c.fillText(t, tx, ty); };
+    if (R > 90) half(82, `rgba(${INK},.13)`, 1, [2, 5]);      // where it started
+    half(R, `rgba(${INK},.28)`, 1, [3, 4]);
+    for (const g of waves) {
+      const q = g.t / 2.4, r = g.from + Math.min(26, max + 20 - g.from) * (1 - (1 - q) ** 3), a = 1 - q;
+      half(r, `rgba(${GROW},${.5 * a})`, 1.2); word(F, "growth", r * .5, r * TILT * .87 + 14, Math.min(1, a * 1.6));
+    }
+    const col = glow > .05 ? LUCK : INK, near = y > 0;
+    for (let i = 1; i < trail.length; i++) {
+      const [ax, ay] = trail[i - 1], [bx, by] = trail[i], c = by > 0 ? F : B;
+      c.strokeStyle = `rgba(${col},${(i / trail.length) ** 2 * .8})`; c.lineWidth = 1.6; c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.stroke();
+    }
+    for (const s of sparks) {
+      const a = Math.max(0, Math.min(1, s.t * 2, (2.4 - s.t) * 2, (edge - s.x) / 25)), v = Math.hypot(s.vx, s.vy), x2 = s.x - s.vx / v * 18, y2 = s.y - s.vy / v * 18, g = F.createLinearGradient(s.x, s.y, x2, y2);
+      g.addColorStop(0, `rgba(${LUCK},${a})`); g.addColorStop(1, `rgba(${LUCK},0)`);
+      F.strokeStyle = g; F.lineWidth = 1.6; F.beginPath(); F.moveTo(s.x, s.y); F.lineTo(x2, y2); F.stroke();
+      F.fillStyle = `rgba(${LUCK},${a})`; F.beginPath(); F.arc(s.x, s.y, 2.6, 0, TAU); F.fill(); word(F, "luck", s.x + 6, s.y - 8, a);
+    }
+    const c = near ? F : B; c.fillStyle = `rgb(${col})`; c.beginPath(); c.arc(x, y, near ? 4.6 : 3.8, 0, TAU); c.fill();
+    if (near && (!waves.length || x < 0)) word(F, "effort", x, y + 17, Math.min(1, y / (R * TILT) * 3));   // only in front, where nothing covers it
+  }
+  function loop(t) {
+    if (innerWidth < 1100 || !stageEl.classList.contains("turf")) { running = false; return; }
+    step(Math.min(.033, (t - last) / 1000)); last = t; draw(); requestAnimationFrame(loop);
+  }
+  function wake() {
+    if (innerWidth < 1100) return;
+    measure();
+    if (still) { R = 0; step(0); draw(); }
+    else if (!running && stageEl.classList.contains("turf")) { running = true; last = performance.now(); requestAnimationFrame(loop); }
+  }
+  addEventListener("scroll", wake, { passive: true }); addEventListener("resize", wake); addEventListener("load", wake); wake();
+})();
 
 // experience timeline, old to recent. Text for now; set PHOTOS = true to bring the photo grids back (n = photos by time spent).
 const PHOTOS = false;
@@ -447,29 +721,24 @@ const lg = f => `<img src="img/logos/${f}" alt="">`;
 const XP = [
   { year: "2022", items: [
     { logo: lg("wisc.png"), ls: 1.1, org: "UW–Madison", role: "B.S. Computer Engineering and Computer Science", when: "2022 – 23, 2025 – 27", n: 4,
-      say: ["GPA 3.91, Dean’s Honor List (5/5 semesters)", "Teaching Assistant for ECE 352: Digital System Fundamentals, instructing 400+ students across three semesters"],
-      stack: ["SystemVerilog", "C", "Python", "Synopsys DC"] } ] },
+      say: ["GPA 3.91, Dean’s Honor List (5/5 semesters)", "Teaching Assistant for ECE 352: Digital System Fundamentals, instructing 300+ students in RTL design and <b>SystemVerilog</b> across three semesters"] } ] },
   { year: "2023", items: [
     { logo: lg("rok-army.png"), org: "Republic of Korea Army", role: "Sergeant, Network Engineer", when: "Jun 2023 – Dec 2024", n: 3,
-      say: ["Ran the brigade’s PRC-999K tactical radio network for 1000+ troops", "Linked command and front-line units through TICN"],
-      stack: ["PRC-999K", "TICN", "Signal analysis"] } ] },
+      say: ["Operated the <b>PRC-999K</b> tactical radio system and ran geospatial signal analysis, keeping brigade communications stable for 1,000+ troops", "Integrated <b>TICN</b>, the army’s tactical data network, to link command and front-line units in real time"] } ] },
   { year: "2025", items: [
     { logo: lg("deloitte.svg"), ls: .9, org: "Deloitte", role: "Technology Strategy Intern", when: "Jun – Aug 2025", n: 1,
-      say: ["Paperless transformation for a $50B financial institution", "Scored AI-OCR, blockchain and eForm vendors on cost and KPIs"],
-      stack: ["TOGAF", "Java", "Cost-benefit analysis"] },
+      say: ["Modeled the enterprise architecture of a $50B financial institution in <b>TOGAF</b> and delivered its AI-OCR integration roadmap", "Reviewed the client’s <b>Java</b> applications module by module to prepare their refactoring"] },
     { logo: lg("cats.png"), ls: 1.35, org: "CATS Lab", role: "Research Intern", when: "Sep 2025 – now", n: 3,
-      say: ["Calibrated traffic cameras and cross-checked them with a 3D reconstruction", "Self-trained a 3D vehicle detector, raising unseen-video detection from 46% to 91%", "Cut speed error against GPS from 12.6 to 0.27 mph"],
-      stack: ["Python", "PyTorch", "OpenCV", "BEVHeight", "AB3DMOT", "COLMAP"] },
+      say: ["Estimated camera intrinsics and pose from lane vanishing points, cross-checked against a <b>COLMAP</b> 3D reconstruction (focal length within 1%)", "Self-trained a <b>BEVHeight</b> monocular 3D detector in <b>PyTorch</b> on pseudo-labels from its own tracks, raising unseen-video detection from 46% to 91%", "Smoothed the tracks with a <b>Kalman filter</b> and a backward <b>RTS</b> pass, cutting speed error against GPS from 12.6 to 0.27 mph on the test pass"] },
     { logo: lg("pns.png"), ls: 1.25, org: "PNS Networks", role: "Software Engineer Intern", when: "Dec 2025 – Jan 2026", n: 1,
-      say: ["Freight rate platform as an Electron app with an LLM chat panel, cutting manual work 95%", "Risk-scoring model on 100k+ shipment records"],
-      stack: ["Python", "Flask", "React", "TypeScript", "Electron"] } ] },
+      say: ["Built a freight rate platform in <b>Flask</b>, <b>React</b>, and <b>TypeScript</b> that pulls rates from multiple providers into one REST API, cutting processing time by 95%", "Ran <b>regression</b> on 100K+ shipment records in <b>Python</b> to find loss drivers and build a risk-scoring model for renegotiating carrier contracts"] } ] },
   { year: "2026", items: [
     { logo: lg("contoro.png"), org: "Contoro Robotics", role: "Software Engineer Intern", when: "Feb – May 2026", n: 2,
-      say: ["Robot control platform turning plain-English commands into MCP tool calls in Isaac Sim", "RobotMCP website with GA4 tracking, page weight cut 90%"],
-      stack: ["Python", "TypeScript", "FastAPI", "MCP", "AWS", "Isaac Sim", "React"] },
+      say: ["Built a robot control platform on the company’s <b>MCP</b> server, routing plain-English instructions into <b>ROS</b> tool calls with <b>Python</b> and <b>FastAPI</b>", "Built <b>Isaac Sim</b> and <b>Omniverse</b> scenes with quadruped, humanoid, and wheeled robots to test the command pipeline end to end"] },
     { logo: lg("modoc.png"), ls: .78, org: "MoDoc AI", role: "Software Developer Intern", when: "May – Oct 2026", n: 2,
-      say: ["Led a 5-person team moving 3,500+ pages to Next.js, keeping URLs for 20K+ users", "Led the AI orchestration and marketing teams alongside the CEO"],
-      stack: ["Next.js", "Payload CMS", "GCP", "TypeScript"] } ] },
+      say: ["Led a 5-person team migrating 3,500+ multilingual pages to <b>Next.js</b> and <b>Payload CMS</b> on <b>GCP</b>, with an automated audit in CI verifying every page", "Led a 6-person team building AI content pipelines in <b>Python</b> and <b>LangGraph</b>, cutting production time by 87%"] },
+    { logo: lg("wisc.png"), ls: 1.1, org: "Prediction and Action Lab", role: "Undergraduate Researcher", when: "Oct 2026 – now, advised by Prof. Josiah Hanna", n: 1,
+      say: ["Trained <b>PPO</b> walking policies for the Booster K1 humanoid in <b>MuJoCo</b>, raising fall-free speed from 2.4 to 4.5 m/s under pushes and actuation delay", "Deployed on the real K1 and traced its instability to motor heating with a thermal model (R² 0.90 to 0.95)", "Built a reduced-order 2D simulator for multi-robot play, cutting simulation time by 96%, and trained a centralized <b>multi-agent PPO</b> policy in it"] } ] },
 ];
 (() => {
   const xp = document.getElementById("xp"), fill = document.getElementById("xp-fill");
@@ -483,7 +752,6 @@ const XP = [
           <span class="xp-logo" style="--ls:${it.ls || 1}">${it.logo}</span>
           <div class="xp-role">${it.role}, ${it.org}</div><div class="xp-meta">${it.when}</div>
           <ul>${it.say.map(t => `<li>${t}</li>`).join("")}</ul>
-          <div class="xp-stack">${it.stack.map(t => `<span>${t}</span>`).join("")}</div>
           ${shots(it)}
         </div>`).join("")}</div>
     </div>`).join(""));
@@ -508,11 +776,103 @@ const XP = [
 })();
 
 // paper teaser: play on hover like Jon Barron's list, poster otherwise
-document.querySelectorAll(".pub .thumb video").forEach(v => {
-  const pub = v.closest(".pub");
+document.querySelectorAll(".thumb video").forEach(v => {
+  const pub = v.closest(".pub, .card");
   pub.addEventListener("mouseenter", () => v.play().catch(() => {}));
   pub.addEventListener("mouseleave", () => { v.pause(); v.currentTime = 0; });
 });
+
+// neuron chip animation
+(() => {
+  const dlg = document.querySelector(".nc"), view = dlg.querySelector(".nc-view"), bar = dlg.querySelector(".nc-bar");
+  const out = [...dlg.querySelectorAll(".nc-nums b")], imgs = [...dlg.querySelectorAll(".nc-chip img")];
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
+  // transistors, area (um^2), worst delay (ps); the last step is the final chip again, zoomed in
+  const V = [[306, 9.000, 177], [210, 4.031, 155], [124, 1.757, 68], [80, 0.844, 54], [80, 0.844, 54]];
+  const HOLD = [1000, 780, 780, 1050];
+  const show = n => { out[0].textContent = Math.round(n[0]); out[1].textContent = n[1].toFixed(2) + " µm²"; out[2].textContent = Math.round(n[2]) + " ps"; };
+  let now = V[0], timer, raf;
+
+  function step(i) {
+    view.dataset.step = i;
+    bar.textContent = i === 4 ? "0.2 µm" : "2 µm";
+    const from = now, t0 = performance.now(), ms = still.matches || i === 0 ? 0 : 420;
+    cancelAnimationFrame(raf);
+    (function tick(t) {
+      const k = ms ? Math.min(1, Math.max(0, (t - t0) / ms)) : 1;
+      now = V[i].map((v, j) => from[j] + (v - from[j]) * k);
+      show(now);
+      if (k < 1) raf = requestAnimationFrame(tick);
+    })(t0);
+    if (i < 4 && !still.matches) timer = setTimeout(step, HOLD[i], i + 1);
+  }
+  async function play() {
+    clearTimeout(timer);
+    if (still.matches) return step(4);
+    view.dataset.step = 0; show(now = V[0]);
+    await Promise.allSettled(imgs.map(i => i.decode()));                      // no blank frame on the first play
+    clearTimeout(timer);
+    if (dlg.open) step(0);
+  }
+  document.querySelector(".nc-card .nc-open").onclick = () => { dlg.showModal(); play(); };
+  dlg.querySelector(".nc-replay").onclick = play;
+  dlg.querySelector(".nc-close").onclick = () => dlg.close();
+  dlg.onclick = e => { if (e.target === dlg) dlg.close(); };                  // click on the backdrop
+  dlg.onclose = () => { clearTimeout(timer); cancelAnimationFrame(raf); };
+})();
+
+// project films: the chart's line follows the clip, and pressing the chart jumps to that moment
+document.querySelectorAll(".pd").forEach(dlg => {
+  const v = dlg.querySelector("video"), svg = dlg.querySelector(".pd-chart"), now = svg.querySelector(".pd-now"), L = 120, W = 880;
+  let raf;
+  const follow = () => { now.setAttribute("transform", `translate(${W * v.currentTime / (v.duration || 1)} 0)`); raf = requestAnimationFrame(follow); };
+  const play = () => { v.currentTime = 0; if (matchMedia("(prefers-reduced-motion: reduce)").matches) v.controls = true; else v.play().catch(() => {}); };
+  document.querySelector(`[data-pd="${dlg.id.slice(3)}"]`).onclick = async () => {
+    dlg.showModal(); follow();
+    if (!v.src.startsWith("blob:")) v.src = URL.createObjectURL(await (await fetch(v.src)).blob());   // whole clip in memory, so jumping works on any server
+    if (dlg.open) play();
+  };
+  dlg.querySelector(".pd-replay").onclick = play;
+  dlg.querySelector(".pd-close").onclick = () => dlg.close();
+  svg.onclick = e => { const b = svg.getBoundingClientRect(); v.currentTime = Math.min(1, Math.max(0, ((e.clientX - b.left) / b.width * 1000 - L) / W)) * (v.duration || 0); };
+  v.onclick = () => v.paused ? v.play() : v.pause();
+  dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+  dlg.onclose = () => { v.pause(); cancelAnimationFrame(raf); };
+});
+
+// embedded console animation: the controller reaches each part in turn, then all of them at once
+(() => {
+  const dlg = document.querySelector(".eb"), $ = q => dlg.querySelector(q), $$ = q => [...dlg.querySelectorAll(q)];
+  const still = matchMedia("(prefers-reduced-motion: reduce)"), screen = $(".eb-screen"), type = $(".eb-type");
+  let timers = [], anims = [];
+  const later = (ms, f) => timers.push(setTimeout(f, still.matches ? 0 : ms));
+  const send = (bus, delay, n = 1, ms = 700) => still.matches || $$(".eb-sig.eb-" + bus).forEach((el, i) => anims.push(
+    el.animate([{ strokeDashoffset: 12, opacity: 1 }, { strokeDashoffset: -100, opacity: 1 }], { duration: ms, delay: delay + (bus === "own" ? i * 220 : 0), iterations: n })));
+  const reach = (ms, bus, ...parts) => later(ms, () => {
+    $$(".eb-tr.eb-" + bus).forEach(e => e.classList.add("on"));
+    parts.forEach(k => $$(`[data-t="${k}"], [data-c="${k}"]`).forEach(e => e.classList.add("on")));
+  });
+  function reset() {
+    timers.forEach(clearTimeout); anims.forEach(a => a.cancel()); timers = []; anims = [];
+    $$(".on").forEach(e => e.classList.remove("on")); screen.textContent = type.textContent = "";
+  }
+  function play() {
+    reset();
+    reach(0, "none", "mcu");
+    send("uart", 200); reach(700, "uart", "laptop"); later(800, () => type.textContent = "Hi");
+    send("i2c", 1000); reach(1500, "i2c", "als", "io");
+    send("spi", 1800, 1, 900); reach(2500, "spi", "eeprom");
+    send("lcd", 2700, 2, 250); later(3000, () => screen.textContent = "Ready");
+    reach(3300, "none", "own"); send("own", 3300, 1, 400);
+    $$(".eb-lamp").forEach((l, i) => later(3600 + i * 220, () => l.classList.add("on")));
+    ["uart", "i2c", "spi", "own"].forEach(b => send(b, 4700, 2, 900));
+  }
+  $(".eb-replay").onclick = play;
+  $(".eb-close").onclick = () => dlg.close();
+  dlg.onclick = e => { if (e.target === dlg) dlg.close(); };
+  dlg.onclose = reset;
+  document.querySelector(".eb-open").onclick = () => { dlg.showModal(); play(); };
+})();
 </script>
 </body>
 </html>
